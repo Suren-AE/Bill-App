@@ -1,0 +1,46 @@
+:root{--ink:#18231f;--muted:#68756f;--line:#dce4df;--paper:#fff;--bg:#f3f6f4;--green:#176b4a;--green2:#e8f3ed;--danger:#a13d35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:#14251f;color:white;padding:18px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:750;font-size:19px;letter-spacing:.2px}.brand small{display:block;color:#b7c9bf;font-size:12px;font-weight:450;letter-spacing:.4px}
+header .tag{font-size:12px;color:#d9e8df;border:1px solid #486457;border-radius:30px;padding:6px 10px}
+main{max-width:1180px;margin:26px auto;padding:0 18px 40px}.intro{margin-bottom:20px}.intro h1{font-size:25px;margin:0 0 4px}.intro p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr);gap:20px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 20px #1a30200a}
+.panel h2{font-size:17px;margin:0 0 16px}.section{padding-top:17px;margin-top:17px;border-top:1px solid var(--line)}.section:first-of-type{padding-top:0;margin-top:0;border:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-size:12px;font-weight:650;color:#53635b}
+input,select{width:100%;border:1px solid #d5dfd9;border-radius:9px;padding:11px 12px;font:inherit;color:var(--ink);background:#fff;min-width:0}
+input:focus,select:focus{outline:3px solid #d9eee2;border-color:#5c9a79}
+.readonly{background:#f3f6f4;color:#3f5549}.hint{font-size:11px;color:var(--muted);margin-top:2px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:9px;padding:11px 15px;font:650 14px system-ui;cursor:pointer}
+.primary{background:var(--green);color:#fff}.secondary{background:#edf2ef;color:#25372e}.danger{background:#fff0ee;color:var(--danger)}
+button:focus-visible{outline:3px solid #9bc9ae;outline-offset:2px}
+.preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.preview-head h2{margin:0}.preview-head span{font-size:11px;color:var(--muted);background:#f0f4f1;padding:5px 8px;border-radius:20px}
+.paper-wrap{background:#eef2ef;border-radius:12px;padding:18px;display:flex;justify-content:center;overflow:auto}
+.receipt{width:302px;min-width:302px;background:#fff;color:#111;padding:14px 12px 12px;font:13px/1.42 "Courier New",monospace;font-weight:400;box-shadow:0 2px 12px #15251b18}
+.receipt .toprule{border-top:1px solid #222;margin:0 0 13px}.receipt-title{text-align:center;font-weight:400;font-size:16px;margin:0 0 13px}
+.receipt .center{text-align:center}.receipt .date{text-align:center;margin-bottom:3px}.receipt .ref{text-align:center;margin-bottom:12px}.receipt .dash{border-top:1px dashed #333;margin:0 0 12px}
+.receipt .trip{text-align:center;font-size:16px;font-weight:400;margin:0 0 19px}
+.rline{display:flex;justify-content:space-between;gap:8px;margin:0 0 8px;white-space:pre-wrap;font:inherit;font-weight:400}.rline .value{text-align:right;max-width:58%;overflow-wrap:anywhere}
+.receipt .qty-start{margin-top:2px}.receipt .net{margin-bottom:2.84em}
+.receipt .payment{display:flex;justify-content:space-between;margin-top:0;padding-top:0;font:inherit;font-weight:400}
+.receipt .bottomrule{border-top:1px solid #222;margin-top:10px}
+.preview-note{font-size:11px;color:var(--muted);margin:10px 2px 0}
+.history{margin-top:20px}.history-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.history-head h2{margin:0}.history-list{margin-top:12px;display:grid;gap:8px}
+.history-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.history-item strong{display:block;font-size:13px}.history-item small{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;padding:15px 0}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.preview-panel{order:2}.form-panel{order:1}}
+@media(max-width:480px){header{padding:14px 16px}.tag{display:none}main{margin:18px auto;padding:0 12px 28px}.panel{padding:15px}.grid{gap:10px}.intro h1{font-size:22px}}
+@media print{
+ @page{size:80mm auto;margin:0}
+ html,body{width:80mm;margin:0!important;padding:0!important;background:#fff!important}
+ body *{visibility:hidden!important}
+ #receipt,#receipt *{visibility:visible!important}
+ #receipt{position:absolute;left:0;top:0;width:80mm;min-width:0;margin:0;padding:4mm 4mm 3mm;box-shadow:none;font:11pt/1.42 "Courier New",monospace;font-weight:400}
+ #receipt .receipt-title{font-size:12pt;font-weight:400}
+ #receipt .trip{font-size:12pt;font-weight:400}
+ #receipt .rline{margin-bottom:2.2mm;font:inherit;font-weight:400}
+ #receipt .payment{font:inherit;font-weight:400}
+ .no-print{display:none!important}
+}
